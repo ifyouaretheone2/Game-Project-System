@@ -1,0 +1,16 @@
+com\example\GameProjectManagementServer$Session.class
+com\example\GameProjectManagementServer.class
+com\example\GameProjectManagementServer$MilestoneApiHandler.class
+com\example\GameProjectManagementServer$TaskCategory.class
+com\example\GameProjectManagementServer$Role.class
+com\example\GameProjectManagementServer$Priority.class
+com\example\GameProjectManagementServer$TaskApiHandler.class
+com\example\GameProjectManagementServer$TaskStatus.class
+com\example\GameProjectManagementServer$StaticFileHandler.class
+com\example\GameProjectManagementServer$GameProject.class
+com\example\GameProjectManagementServer$UserApiHandler.class
+com\example\GameProjectManagementServer$Task.class
+com\example\GameProjectManagementServer$Milestone.class
+com\example\GameProjectManagementServer$User.class
+com\example\GameProjectManagementServer$AuthApiHandler.class
+com\example\GameProjectManagementServer$ProjectApiHandler.class
