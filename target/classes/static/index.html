@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏项目管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <header class="hero">
+        <div>
+            <p class="eyebrow">Game Project Manager</p>
+            <h1>游戏项目管理系统</h1>
+            <p class="subtitle">适合小团队使用的轻量项目看板，支持项目录入、状态跟踪和进度概览。</p>
+        </div>
+        <div class="hero-stat">
+            <span id="projectCount">0</span>
+            <small>当前项目数</small>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="panel">
+            <div class="panel-title">
+                <h2>项目录入</h2>
+                <p>新增或编辑一个游戏项目。</p>
+            </div>
+            <form id="projectForm" class="project-form">
+                <input type="hidden" id="projectId">
+
+                <label>
+                    项目名称
+                    <input id="name" name="name" placeholder="例如：星海远征" required>
+                </label>
+
+                <label>
+                    游戏类型
+                    <select id="type" name="type" required>
+                        <option value="RPG">RPG</option>
+                        <option value="动作">动作</option>
+                        <option value="模拟经营">模拟经营</option>
+                        <option value="竞速">竞速</option>
+                        <option value="策略">策略</option>
+                        <option value="休闲">休闲</option>
+                    </select>
+                </label>
+
+                <label>
+                    当前状态
+                    <select id="status" name="status" required>
+                        <option value="立项中">立项中</option>
+                        <option value="开发中">开发中</option>
+                        <option value="测试中">测试中</option>
+                        <option value="已上线">已上线</option>
+                    </select>
+                </label>
+
+                <label>
+                    目标平台
+                    <input id="platform" name="platform" placeholder="PC / Mobile / Console" required>
+                </label>
+
+                <label>
+                    预计上线日期
+                    <input id="releaseDate" name="releaseDate" type="date" required>
+                </label>
+
+                <label>
+                    项目说明
+                    <textarea id="description" name="description" rows="4" placeholder="填写当前里程碑、风险或备注"></textarea>
+                </label>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary">保存项目</button>
+                    <button type="button" id="resetBtn" class="secondary">重置</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="panel-title">
+                <h2>项目列表</h2>
+                <p>查看所有游戏项目并执行管理操作。</p>
+            </div>
+
+            <div class="toolbar">
+                <input id="searchInput" placeholder="搜索项目名称 / 平台 / 状态">
+            </div>
+
+            <div id="projectGrid" class="project-grid"></div>
+        </section>
+    </main>
+</div>
+
+<template id="projectCardTemplate">
+    <article class="project-card">
+        <div class="card-top">
+            <div>
+                <h3 class="project-name"></h3>
+                <p class="project-type"></p>
+            </div>
+            <span class="status-badge"></span>
+        </div>
+        <ul class="meta">
+            <li><strong>平台：</strong><span class="project-platform"></span></li>
+            <li><strong>上线：</strong><span class="project-date"></span></li>
+        </ul>
+        <p class="project-description"></p>
+        <div class="card-actions">
+            <button class="edit-btn secondary">编辑</button>
+            <button class="delete-btn danger">删除</button>
+        </div>
+    </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
