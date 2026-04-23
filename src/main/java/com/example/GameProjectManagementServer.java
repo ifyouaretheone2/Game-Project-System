@@ -174,10 +174,15 @@ public class GameProjectManagementServer {
     }
 
     private static void seedData() {
-        saveUser(new User(nextUserId(), "admin", "123456", "系统管理员", Role.ADMIN, "admin@example.com"));
-        saveUser(new User(nextUserId(), "planner", "123456", "张策划", Role.PLANNER, "planner@example.com"));
-        saveUser(new User(nextUserId(), "programmer", "123456", "李程序", Role.PROGRAMMER, "programmer@example.com"));
-        saveUser(new User(nextUserId(), "tester", "123456", "王测试", Role.TESTER, "tester@example.com"));
+        User admin = new User(nextUserId(), "admin", "123456", "系统管理员", Role.ADMIN, "admin@example.com");
+        User planner = new User(nextUserId(), "planner", "123456", "张策划", Role.PLANNER, "planner@example.com");
+        User programmer = new User(nextUserId(), "programmer", "123456", "李程序", Role.PROGRAMMER, "programmer@example.com");
+        User tester = new User(nextUserId(), "tester", "123456", "王测试", Role.TESTER, "tester@example.com");
+        
+        saveUser(admin);
+        saveUser(planner);
+        saveUser(programmer);
+        saveUser(tester);
 
         LocalDateTime now = LocalDateTime.now();
         saveProject(new GameProject(nextProjectId(), "星海远征", "RPG", "开发中", "PC / Steam", "2026-09-15", "战斗系统和地图脚本并行推进", now));
@@ -187,9 +192,9 @@ public class GameProjectManagementServer {
         List<Integer> projectIds = new ArrayList<>(PROJECTS.keySet());
         if (projectIds.size() >= 1) {
             int projectId = projectIds.get(0);
-            saveTask(new Task(nextTaskId(), projectId, "设计战斗系统", "设计完整的战斗系统，包括技能、装备、敌人AI", TaskCategory.REQUIREMENT, 2, "2026-05-15", Priority.HIGH, TaskStatus.IN_PROGRESS, now, null));
-            saveTask(new Task(nextTaskId(), projectId, "实现角色移动", "实现玩家角色在地图上的移动和碰撞检测", TaskCategory.DEVELOPMENT, 3, "2026-05-20", Priority.HIGH, TaskStatus.TODO, now, null));
-            saveTask(new Task(nextTaskId(), projectId, "测试战斗系统", "编写战斗系统的单元测试和集成测试", TaskCategory.TESTING, 4, "2026-05-30", Priority.MEDIUM, TaskStatus.TODO, now, null));
+            saveTask(new Task(nextTaskId(), projectId, "设计战斗系统", "设计完整的战斗系统，包括技能、装备、敌人AI", TaskCategory.REQUIREMENT, planner.id(), "2026-05-15", Priority.HIGH, TaskStatus.IN_PROGRESS, now, null));
+            saveTask(new Task(nextTaskId(), projectId, "实现角色移动", "实现玩家角色在地图上的移动和碰撞检测", TaskCategory.DEVELOPMENT, programmer.id(), "2026-05-20", Priority.HIGH, TaskStatus.TODO, now, null));
+            saveTask(new Task(nextTaskId(), projectId, "测试战斗系统", "编写战斗系统的单元测试和集成测试", TaskCategory.TESTING, tester.id(), "2026-05-30", Priority.MEDIUM, TaskStatus.TODO, now, null));
             saveTask(new Task(nextTaskId(), projectId, "准备Steam商店页面", "准备Steam商店页面的素材和描述", TaskCategory.RELEASE, null, "2026-08-01", Priority.LOW, TaskStatus.TODO, now, null));
             
             saveMilestone(new Milestone(nextMilestoneId(), projectId, "Alpha版本", "2026-06-01", "完成核心玩法，可进行内部测试", false));
@@ -1249,9 +1254,12 @@ public class GameProjectManagementServer {
             User assignee = USERS.get(task.assigneeId());
             if (assignee != null) {
                 builder.append("\"assigneeName\":\"").append(escapeJson(assignee.name())).append("\",");
+            } else {
+                builder.append("\"assigneeName\":null,");
             }
         } else {
             builder.append("\"assigneeId\":null,");
+            builder.append("\"assigneeName\":null,");
         }
         
         builder.append("\"deadline\":\"").append(escapeJson(task.deadline())).append("\",")
